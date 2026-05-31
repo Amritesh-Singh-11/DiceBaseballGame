@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dice Baseball</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- GAME TITLE -->
+    <header>
+        <h1>⚾ Dice Baseball ⚾</h1>
+    </header>
+
+    <!-- TEAM SETUP -->
+    <section id="setup-screen">
+
+        <h2>Enter Team Names</h2>
+
+        <input
+            type="text"
+            id="team1Name"
+            placeholder="Player 1 Team Name"
+        >
+
+        <input
+            type="text"
+            id="team2Name"
+            placeholder="Player 2 Team Name"
+        >
+
+        <button id="startGameBtn">
+            Start Game
+        </button>
+
+    </section>
+
+    <!-- MAIN GAME -->
+    <section id="game-screen">
+
+        <!-- SCOREBOARD -->
+        <div id="scoreboard">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Team</th>
+                        <th>1</th>
+                        <th>2</th>
+                        <th>3</th>
+                        <th>4</th>
+                        <th>5</th>
+                        <th>6</th>
+                        <th>7</th>
+                        <th>8</th>
+                        <th>9</th>
+                        <th>R</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <tr>
+                        <td id="scoreTeam1Name">
+                            Team 1
+                        </td>
+
+                        <td id="t1i1">0</td>
+                        <td id="t1i2">0</td>
+                        <td id="t1i3">0</td>
+                        <td id="t1i4">0</td>
+                        <td id="t1i5">0</td>
+                        <td id="t1i6">0</td>
+                        <td id="t1i7">0</td>
+                        <td id="t1i8">0</td>
+                        <td id="t1i9">0</td>
+
+                        <td id="team1Runs">0</td>
+                    </tr>
+
+                    <tr>
+                        <td id="scoreTeam2Name">
+                            Team 2
+                        </td>
+
+                        <td id="t2i1">0</td>
+                        <td id="t2i2">0</td>
+                        <td id="t2i3">0</td>
+                        <td id="t2i4">0</td>
+                        <td id="t2i5">0</td>
+                        <td id="t2i6">0</td>
+                        <td id="t2i7">0</td>
+                        <td id="t2i8">0</td>
+                        <td id="t2i9">0</td>
+
+                        <td id="team2Runs">0</td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <!-- GAME INFO -->
+        <div id="game-info">
+
+            <div class="info-card">
+                <h3>Inning</h3>
+                <p id="inningDisplay">
+                    Top 1
+                </p>
+            </div>
+
+            <div class="info-card">
+                <h3>Current Batter</h3>
+                <p id="currentBatter">
+                    #1
+                </p>
+            </div>
+
+            <div class="info-card">
+                <h3>Balls</h3>
+                <p id="ballsCount">
+                    0
+                </p>
+            </div>
+
+            <div class="info-card">
+                <h3>Strikes</h3>
+                <p id="strikesCount">
+                    0
+                </p>
+            </div>
+
+            <div class="info-card">
+                <h3>Outs</h3>
+                <p id="outsCount">
+                    0
+                </p>
+            </div>
+
+        </div>
+<div id="gameArea">
+
+    <!-- GAME LOG -->
+    <div id="playLogContainer">
+
+        <h2>Game Log</h2>
+
+        <div id="playLog"></div>
+
+    </div>
+
+    <!-- FIELD + CONTROLS -->
+    <div id="fieldSection">
+
+        <div id="stadium">
+
+            <div id="outfield">
+                🌳 Outfield 🌳
+            </div>
+
+            <div id="diamond">
+
+                <div id="secondBase" class="base">
+                    <div class="base-content">
+                        <div>2B</div>
+                        <span id="runnerSecond">Empty</span>
+                    </div>
+                </div>
+
+                <div id="thirdBase" class="base">
+                    <div class="base-content">
+                        <div>3B</div>
+                        <span id="runnerThird">Empty</span>
+                    </div>
+                </div>
+
+                <div id="firstBase" class="base">
+                    <div class="base-content">
+                        <div>1B</div>
+                        <span id="runnerFirst">Empty</span>
+                    </div>
+                </div>
+
+                <div id="pitchersMound">
+                    🎲
+                    <div id="diceValue">?</div>
+                </div>
+
+                <div id="homePlate">
+                    ⚾ Batter
+                </div>
+
+            </div>
+
+        </div>
+
+        <div id="rightPanel">
+
+    <div id="runnerPanel">
+
+        <h2>Runners On Base</h2>
+
+        <p id="runner1B">
+            1B : Empty
+        </p>
+
+        <p id="runner2B">
+            2B : Empty
+        </p>
+
+        <p id="runner3B">
+            3B : Empty
+        </p>
+
+    </div>
+
+    <div id="controls">
+
+        <button id="rollBtn">
+            Roll Dice
+        </button>
+
+        <button id="secondRollBtn">
+            Resolve Play
+        </button>
+
+    </div>
+
+</div>
+
+</div>
+    </section>
+
+    <!-- GAME OVER MODAL -->
+
+    <div id="gameOverModal">
+
+        <div id="gameOverContent">
+
+            <h1>
+                🏆 GAME OVER 🏆
+            </h1>
+
+            <h2 id="winnerText">
+
+            </h2>
+
+            <p id="finalScore">
+
+            </p>
+
+            <button onclick="location.reload()">
+                Play Again
+            </button>
+
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

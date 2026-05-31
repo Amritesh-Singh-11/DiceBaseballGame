@@ -1,0 +1,545 @@
+/* =========================
+   GLOBAL STYLES
+========================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+#gameArea{
+    display:flex;
+    justify-content:center;
+    align-items:flex-start;
+    gap:15px;
+    margin-top:10px;
+}
+
+#fieldSection{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+}
+
+body{
+    font-family:Arial, Helvetica, sans-serif;
+    background:#0b6623;
+    color:white;
+    min-height:100vh;
+    padding:20px;
+    overflow-x:hidden;
+}
+
+h1,h2,h3{
+    text-align:center;
+}
+
+/* =========================
+   HEADER
+========================= */
+
+header{
+    margin-bottom:20px;
+}
+
+header h1{
+    font-size:3rem;
+    color:#ffd700;
+    text-shadow:2px 2px 8px black;
+}
+
+/* =========================
+   SETUP SCREEN
+========================= */
+
+#setup-screen{
+    width:500px;
+    margin:20px auto;
+    background:white;
+    color:black;
+    padding:25px;
+    border-radius:15px;
+
+    display:flex;
+    flex-direction:column;
+    gap:15px;
+
+    box-shadow:0 0 20px rgba(0,0,0,0.4);
+}
+
+#setup-screen input{
+    padding:12px;
+    font-size:1rem;
+    border:2px solid #ccc;
+    border-radius:8px;
+}
+
+#startGameBtn{
+    padding:12px;
+    border:none;
+    border-radius:8px;
+    font-size:1rem;
+    cursor:pointer;
+    background:#0b6623;
+    color:white;
+    font-weight:bold;
+}
+
+#startGameBtn:hover{
+    background:#094d1b;
+}
+
+/* =========================
+   GAME SCREEN
+========================= */
+
+#game-screen{
+    display:none;
+}
+
+/* =========================
+   SCOREBOARD
+========================= */
+
+#scoreboard{
+    overflow-x:auto;
+    margin-bottom:20px;
+}
+
+#scoreboard table{
+    width:100%;
+    border-collapse:collapse;
+    background:#111;
+}
+
+#scoreboard th,
+#scoreboard td{
+    border:1px solid white;
+    padding:10px;
+    text-align:center;
+}
+
+#scoreboard th{
+    background:#222;
+    color:#ffd700;
+}
+
+#scoreboard tbody tr:first-child{
+    background:#143d59;
+}
+
+#scoreboard tbody tr:last-child{
+    background:#6b1f1f;
+}
+
+/* =========================
+   GAME INFO
+========================= */
+
+#game-info{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:15px;
+    margin-bottom:25px;
+}
+
+.info-card{
+    width:140px;
+    height:100px;
+    background:white;
+    color:black;
+    border-radius:12px;
+    padding:12px;
+    text-align:center;
+    box-shadow:0 0 10px rgba(0,0,0,0.3);
+}
+
+.info-card p{
+    margin-top:10px;
+    font-size:1.4rem;
+    font-weight:bold;
+}
+
+/* =========================
+   STADIUM
+========================= */
+
+#stadium{
+    display:flex;
+    justify-content:center;
+    margin-top:20px;
+}
+
+#diamond{
+    position:relative;
+
+    width:330px;
+    height:330px;
+
+    background:#3d8b37;
+
+    border-radius:50%;
+
+    border:6px solid white;
+}
+
+#outfield{
+    display:none;
+}
+
+/* =========================
+   BASES
+========================= */
+
+.base{
+    position:absolute;
+
+    width:70px;
+    height:70px;
+
+    background:white;
+    color:black;
+
+    transform:rotate(45deg);
+
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+
+    font-weight:bold;
+
+    border:3px solid black;
+}
+
+.base span{
+    transform:rotate(-45deg);
+    font-size:0.75rem;
+    text-align:center;
+}
+
+#secondBase{
+    top:30px;
+    left:130px;
+}
+
+#thirdBase{
+    top:130px;
+    left:30px;
+}
+
+#firstBase{
+    top:130px;
+    right:30px;
+}
+
+/* =========================
+   PITCHER'S MOUND
+========================= */
+
+#pitchersMound{
+    position:absolute;
+
+    width:80px;
+    height:80px;
+
+    border-radius:50%;
+
+    background:#c2b280;
+
+    top:125px;
+    left:125px;
+
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+
+    font-size:1.8rem;
+
+    border:3px solid #5f4c28;
+}
+
+#diceValue{
+    margin-top:8px;
+    font-size:2rem;
+    font-weight:bold;
+}
+
+/* =========================
+   HOME PLATE
+========================= */
+
+#homePlate{
+    position:absolute;
+
+    bottom:5px;
+    left:115px;
+
+    width:140px;
+    height:80px;
+
+    background:white;
+    color:black;
+
+    border-radius:10px;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    font-weight:bold;
+
+    border:3px solid black;
+}
+
+/* =========================
+   CONTROLS
+========================= */
+
+#controls{
+
+    width:250px;
+    margin-top:15px;
+    background:white;
+
+    border-radius:15px;
+
+    padding:20px;
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:15px;
+
+    box-shadow:0 0 15px rgba(0,0,0,0.25);
+}
+
+#controls button{
+    padding:14px 30px;
+    border:none;
+    border-radius:10px;
+
+    cursor:pointer;
+
+    font-size:1rem;
+    font-weight:bold;
+}
+
+#rollBtn{
+    background:#ffd700;
+}
+
+#secondRollBtn{
+    background:#1e90ff;
+    color:white;
+}
+
+#controls button:hover{
+    transform:scale(1.05);
+}
+
+/* =========================
+   PLAY LOG
+========================= */
+
+#playLogContainer{
+    width:280px;
+    position:sticky;
+    top:20px;
+}
+
+#playLog{
+    background:white;
+    color:black;
+    height:280px;
+    overflow-y:auto;
+    border-radius:10px;
+    padding:15px;
+    line-height:1.8;
+}
+
+/* =========================
+   GAME OVER MODAL
+========================= */
+
+#gameOverModal{
+
+    display:none;
+
+    position:fixed;
+
+    top:0;
+    left:0;
+
+    width:100%;
+    height:100%;
+
+    background:rgba(0,0,0,0.85);
+
+    justify-content:center;
+    align-items:center;
+
+    z-index:999;
+}
+
+#gameOverContent{
+
+    background:white;
+
+    color:black;
+
+    width:600px;
+
+    padding:40px;
+
+    text-align:center;
+
+    border-radius:20px;
+
+    animation:popUp 0.4s ease;
+}
+
+#winnerText{
+    color:#0b6623;
+    margin:20px 0;
+    font-size:2rem;
+}
+
+#finalScore{
+    font-size:1.3rem;
+    margin-bottom:20px;
+}
+
+#gameOverContent button{
+
+    padding:12px 30px;
+
+    border:none;
+
+    border-radius:10px;
+
+    background:#0b6623;
+
+    color:white;
+
+    cursor:pointer;
+
+    font-size:1rem;
+}
+
+#runnerPanel{
+
+    width:250px;
+    min-height:180px;
+    margin:20px auto;
+
+    background:white;
+
+    color:black;
+
+    border-radius:12px;
+
+    padding:15px;
+
+    text-align:center;
+
+    box-shadow:0 0 10px rgba(0,0,0,0.3);
+}
+
+#runnerPanel h2{
+    margin-bottom:10px;
+}
+
+#runnerPanel p{
+    margin:8px 0;
+    font-weight:bold;
+}
+
+/* =========================
+   ANIMATION
+========================= */
+
+@keyframes popUp{
+
+    from{
+        transform:scale(0.5);
+        opacity:0;
+    }
+
+    to{
+        transform:scale(1);
+        opacity:1;
+    }
+}
+
+#rightPanel{
+    display:flex;
+    flex-direction:column;
+    gap:20px;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media(max-width:768px){
+
+    #diamond{
+        width: 420px;
+        height:420px;
+        position:relative;
+    }
+
+   .base{
+    position:absolute;
+
+    width:90px;
+    height:90px;
+
+    background:white;
+    color:black;
+
+    transform:rotate(45deg);
+
+    border:3px solid black;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    font-weight:bold;
+}
+
+.base-content{
+
+    transform:rotate(-45deg);
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:center;
+
+    justify-content:center;
+
+    gap:5px;
+
+    text-align:center;
+}
+
+    #pitchersMound{
+        width:90px;
+        height:90px;
+        left:130px;
+        top:120px;
+    }
+
+    #homePlate{
+        width: 25px;
+        left:120px;
+    }
+}
